@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Stadium Life Simulator | Food Shops + Match Viewing + Gates</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <div class="controls">
+        <div class="panel">
+            <h3>🏟️ STADIUM LIFE SIM</h3>
+            <div class="stats">
+                <div class="stat-row">
+                    <span class="stat-label">IN STADIUM</span>
+                    <span class="stat-value" id="totalPeople">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">WATCHING MATCH</span>
+                    <span class="stat-value" id="watchingMatch">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">AT FOOD SHOPS</span>
+                    <span class="stat-value" id="atFoodShops">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">ENTERING/EXITING</span>
+                    <span class="stat-value" id="movingCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>🎮 SIMULATION CONTROL</h3>
+            <div class="control-group">
+                <label>ENTRY RATE (people/sec)</label>
+                <input type="range" id="entryRate" min="0" max="20" value="8">
+                <div class="value-display" id="entryVal">8 people/sec</div>
+            </div>
+            <div class="control-group">
+                <label>EXIT RATE (people/sec)</label>
+                <input type="range" id="exitRate" min="0" max="15" value="3">
+                <div class="value-display" id="exitVal">3 people/sec</div>
+            </div>
+            <div class="control-group">
+                <label>HUNGER RATE (food desire)</label>
+                <input type="range" id="hungerRate" min="0" max="10" value="5">
+                <div class="value-display" id="hungerVal">5/10</div>
+            </div>
+            <button id="matchStartBtn">⚽ START MATCH</button>
+            <button id="matchEndBtn">🔴 END MATCH (Half Time)</button>
+            <button id="resetBtn">⟳ RESET STADIUM</button>
+        </div>
+
+        <div class="panel">
+            <h3>🍔 FOOD SHOPS</h3>
+            <div id="foodShopStatus">
+                <div>📍 Shop A (North): <span id="shopACount">0</span> people</div>
+                <div>📍 Shop B (East): <span id="shopBCount">0</span> people</div>
+                <div>📍 Shop C (West): <span id="shopCCount">0</span> people</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>🚪 GATE STATUS</h3>
+            <div id="gateStatus">
+                <div>🚪 ENTRY GATE A: <span id="gateA">OPEN</span></div>
+                <div>🚪 ENTRY GATE B: <span id="gateB">OPEN</span></div>
+                <div>🚪 ENTRY GATE C: <span id="gateC">OPEN</span></div>
+                <div>🚪 ENTRY GATE D: <span id="gateD">OPEN</span></div>
+                <div>🚪 ENTRY GATE E: <span id="gateE">OPEN</span></div>
+                <div>🚪 ENTRY GATE F: <span id="gateF">OPEN</span></div>
+                <div>🚪 ENTRY GATE G: <span id="gateG">OPEN</span></div>
+                <div>🚪 EXIT GATE 1: <span id="exitGate1">OPEN</span></div>
+                <div>🚪 EXIT GATE 2: <span id="exitGate2">OPEN</span></div>
+                <div>🚪 EXIT GATE 3: <span id="exitGate3">OPEN</span></div>
+                <div>🚪 EXIT GATE 4: <span id="exitGate4">OPEN</span></div>
+                <div>🚪 EXIT GATE 5: <span id="exitGate5">OPEN</span></div>
+                <div>🚪 EXIT GATE 6: <span id="exitGate6">OPEN</span></div>
+                <div>🚪 EXIT GATE 7: <span id="exitGate7">OPEN</span></div>
+                <div>🚪 EXIT GATE 8: <span id="exitGate8">OPEN</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stadium-container">
+        <canvas id="stadiumCanvas" width="1000" height="1000"></canvas>
+        <div class="legend">
+            <div class="legend-item"><div class="legend-color" style="background:#ff6b35;"></div> Watching Match</div>
+            <div class="legend-item"><div class="legend-color" style="background:#10b981;"></div> At Food Shop</div>
+            <div class="legend-item"><div class="legend-color" style="background:#3b82f6;"></div> Moving/Walking</div>
+            <div class="legend-item"><div class="legend-color" style="background:#f59e0b;"></div> Entry Gate</div>
+            <div class="legend-item"><div class="legend-color" style="background:#ef4444;"></div> Exit Gate</div>
+            <div class="legend-item"><div class="legend-color" style="background:#8b5cf6;"></div> Food Shop</div>
+        </div>
+        <div class="status-text" id="simStatus">▶ SIMULATION RUNNING</div>
+        <div class="match-status" id="matchStatus">⚽ MATCH LIVE! (2nd Half)</div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
